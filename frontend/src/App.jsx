@@ -1,16 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import Topography from './components/Topography'
 import Prism from './components/Prism'
 import WebThreads from './components/WebThreads'
 import CircularGallery from './components/CircularGallery'
 import DepthText from './components/DepthText'
-import DispatchDesk from './components/DispatchDesk'
-import RiskMapReplay from './components/RiskMapReplay'
-import ShiftCapacity from './components/ShiftCapacity'
-import SystemAudit from './components/SystemAudit'
+import ErrorBoundary from './components/ErrorBoundary'
 import { api } from './utils/api'
 import { playAlertChime } from './utils/sound'
 import { Volume2, VolumeX, ChevronLeft } from 'lucide-react'
+
+const DispatchDesk = lazy(() => import('./components/DispatchDesk'))
+const RiskMapReplay = lazy(() => import('./components/RiskMapReplay'))
+const ShiftCapacity = lazy(() => import('./components/ShiftCapacity'))
+const SystemAudit = lazy(() => import('./components/SystemAudit'))
 
 // ── Gallery items — Picsum seeds chosen to look thematically relevant ──────
 const GALLERY_ITEMS = [
@@ -101,11 +103,11 @@ export default function App() {
   // ── GALLERY HOME ─────────────────────────────────────────────────────────
   if (activeModule === null) {
     return (
-      <div style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden', background: '#070a10' }}>
+      <div style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden', background: 'linear-gradient(135deg, #0b0507 0%, #121316 48%, #050f0a 100%)' }}>
         {/* WebThreads animated background */}
         <div style={{ position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none' }}>
           <WebThreads
-            colors={['#10b981', '#FF9FFC', '#f43f5e', '#8b591b', '#ffd93d', '#ff6b6b']}
+            colors={['#ef4444', '#71717a', '#18181b', '#10b981', '#dc2626', '#22c55e']}
             coreColor="#ffffff"
             threadCount={8}
             spread={0.5}
@@ -131,32 +133,36 @@ export default function App() {
           position: 'absolute', top: 0, left: 0, right: 0, zIndex: 30,
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           padding: '18px 32px',
-          background: 'linear-gradient(to bottom, rgba(7,10,16,0.92) 0%, transparent 100%)',
+          background: 'linear-gradient(to bottom, rgba(8,8,10,0.92) 0%, transparent 100%)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{
-              width: 36, height: 36, borderRadius: 10,
-              background: 'linear-gradient(135deg, #22d3ee, #3b82f6)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 18, boxShadow: '0 0 18px rgba(34,211,238,0.35)',
-            }}>🚨</div>
+            <img
+              src="/images/triagex-logo.jpg"
+              alt="TriageX Logo"
+              style={{
+                width: 40, height: 40, borderRadius: 10, objectFit: 'cover',
+                background: '#ffffff', padding: 2,
+                boxShadow: '0 0 18px rgba(239,68,68,0.35)',
+              }}
+            />
             <div>
-              <div style={{ fontFamily: 'monospace', fontSize: 11, fontWeight: 700, letterSpacing: '0.15em', color: '#a5f3fc', textTransform: 'uppercase' }}>
-                UK 999 · Triage AI
+              <div style={{ fontFamily: 'monospace', fontSize: 11, fontWeight: 700, letterSpacing: '0.15em', color: '#e4e4e7', textTransform: 'uppercase' }}>
+                TriageX
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 2 }}>
-                <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#34d399', display: 'inline-block', animation: 'pulse 2s infinite' }} />
-                <span style={{ fontFamily: 'monospace', fontSize: 9, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.1em' }}>OPERATIONAL</span>
+                <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#10b981', display: 'inline-block', animation: 'pulse 2s infinite' }} />
+                <span style={{ fontFamily: 'monospace', fontSize: 9, color: '#a1a1aa', textTransform: 'uppercase', letterSpacing: '0.1em' }}>OPERATIONAL</span>
               </div>
             </div>
           </div>
           <button
             onClick={() => setSoundEnabled(s => !s)}
+            aria-label={soundEnabled ? 'Mute alert chime' : 'Unmute alert chime'}
             title={soundEnabled ? 'Mute alert chime' : 'Unmute alert chime'}
             style={{
-              background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)',
+              background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(161,161,170,0.18)',
               borderRadius: 8, padding: '6px 12px', cursor: 'pointer',
-              color: soundEnabled ? '#22d3ee' : '#64748b', display: 'flex', alignItems: 'center', gap: 6,
+              color: soundEnabled ? '#10b981' : '#71717a', display: 'flex', alignItems: 'center', gap: 6,
               fontSize: 12, transition: 'all 0.2s',
             }}
           >
@@ -172,7 +178,7 @@ export default function App() {
         }}>
           <div style={{
             fontFamily: 'monospace', fontSize: 11, letterSpacing: '0.3em',
-            color: 'rgba(99,210,255,0.6)', textTransform: 'uppercase', marginBottom: 10,
+            color: 'rgba(16,185,129,0.75)', textTransform: 'uppercase', marginBottom: 10,
           }}>
             SELECT MODULE
           </div>
@@ -181,7 +187,7 @@ export default function App() {
               text="Emergency Response Platform"
               layers={28}
               depth={2.2}
-              depthColor="#8f10df"
+              depthColor="#10b981"
               gradientDepth
               hoverPush={0.65}
               float={false}
@@ -235,7 +241,7 @@ export default function App() {
 
   // ── MODULE VIEW ───────────────────────────────────────────────────────────
   return (
-    <div style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden', background: '#070a10', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden', background: 'linear-gradient(135deg, #0b0507 0%, #111215 48%, #050e09 100%)', display: 'flex', flexDirection: 'column' }}>
       {/* Background */}
       {usePrismBg ? (
         <div style={{ position: 'fixed', inset: 0, zIndex: 0, opacity: 0.65, pointerEvents: 'none' }}>
@@ -245,6 +251,7 @@ export default function App() {
             height={3.5}
             baseWidth={5.5}
             scale={3.6}
+            colors={['#ef4444', '#52525b', '#10b981', '#09090b']}
             hueShift={0}
             colorFrequency={1}
             glow={0.75}
@@ -256,7 +263,7 @@ export default function App() {
       ) : (
         <div style={{ position: 'fixed', inset: 0, zIndex: 0, opacity: 0.72, pointerEvents: 'none' }}>
           <Topography
-            color="#f43f5e"
+            color="#ef4444"
             lineCount={22}
             lineWidth={1.2}
             elevation={1}
@@ -279,22 +286,23 @@ export default function App() {
         position: 'relative', zIndex: 30, flexShrink: 0,
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         padding: '10px 20px',
-        background: 'rgba(7,10,16,0.88)',
-        borderBottom: '1px solid rgba(255,255,255,0.07)',
+        background: 'linear-gradient(90deg, rgba(20,10,12,0.9) 0%, rgba(15,16,20,0.9) 50%, rgba(8,20,15,0.9) 100%)',
+        borderBottom: '1px solid rgba(161,161,170,0.14)',
         backdropFilter: 'blur(12px)',
       }}>
         {/* Back button */}
         <button
           onClick={goHome}
+          aria-label="Return to Home Gallery"
           style={{
             display: 'flex', alignItems: 'center', gap: 6,
-            background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)',
+            background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(161,161,170,0.18)',
             borderRadius: 8, padding: '6px 14px', cursor: 'pointer',
-            color: '#94a3b8', fontSize: 13, fontWeight: 500,
+            color: '#a1a1aa', fontSize: 13, fontWeight: 500,
             transition: 'all 0.2s',
           }}
-          onMouseEnter={e => { e.currentTarget.style.color = '#22d3ee'; e.currentTarget.style.borderColor = 'rgba(34,211,238,0.3)' }}
-          onMouseLeave={e => { e.currentTarget.style.color = '#94a3b8'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)' }}
+          onMouseEnter={e => { e.currentTarget.style.color = '#10b981'; e.currentTarget.style.borderColor = 'rgba(16,185,129,0.4)' }}
+          onMouseLeave={e => { e.currentTarget.style.color = '#a1a1aa'; e.currentTarget.style.borderColor = 'rgba(161,161,170,0.18)' }}
         >
           <ChevronLeft size={15} />
           Home
@@ -303,12 +311,12 @@ export default function App() {
         {/* Module title */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <div style={{
-            width: 7, height: 7, borderRadius: '50%', background: '#34d399',
-            boxShadow: '0 0 8px #34d399', flexShrink: 0,
+            width: 7, height: 7, borderRadius: '50%', background: '#10b981',
+            boxShadow: '0 0 8px #10b981', flexShrink: 0,
           }} />
           <span style={{
             fontFamily: 'monospace', fontSize: 12, fontWeight: 700,
-            letterSpacing: '0.12em', color: '#a5f3fc', textTransform: 'uppercase',
+            letterSpacing: '0.12em', color: '#e4e4e7', textTransform: 'uppercase',
           }}>
             {MODULE_LABELS[activeModule]}
           </span>
@@ -317,10 +325,11 @@ export default function App() {
         {/* Sound toggle */}
         <button
           onClick={() => setSoundEnabled(s => !s)}
+          aria-label={soundEnabled ? 'Mute' : 'Unmute'}
           title={soundEnabled ? 'Mute' : 'Unmute'}
           style={{
             background: 'transparent', border: 'none',
-            cursor: 'pointer', color: soundEnabled ? '#22d3ee' : '#475569',
+            cursor: 'pointer', color: soundEnabled ? '#10b981' : '#52525b',
             padding: '6px', borderRadius: 6, transition: 'color 0.2s',
           }}
         >
@@ -330,28 +339,38 @@ export default function App() {
 
       {/* Module content */}
       <div style={{ position: 'relative', zIndex: 10, flex: 1, overflowY: 'auto', padding: '16px 20px' }}>
-        {activeModule === 'dispatch' && (
-          <DispatchDesk
-            fleet={fleet}
-            onTriageResult={handleTriageResult}
-            activeResult={activeResult}
-            onCallLogged={refreshCalls}
-          />
-        )}
-        {activeModule === 'map' && (
-          <RiskMapReplay calls={calls} activeResult={activeResult} metrics={metrics} />
-        )}
-        {activeModule === 'shift' && (
-          <ShiftCapacity
-            calls={calls}
-            metrics={metrics}
-            fleet={fleet}
-            onRefresh={refreshCalls}
-          />
-        )}
-        {activeModule === 'audit' && (
-          <SystemAudit health={health} calls={calls} />
-        )}
+        <ErrorBoundary onReset={goHome}>
+          <Suspense
+            fallback={
+              <div className="flex h-64 items-center justify-center font-mono text-xs uppercase tracking-widest text-zinc-400">
+                Loading module…
+              </div>
+            }
+          >
+            {activeModule === 'dispatch' && (
+              <DispatchDesk
+                fleet={fleet}
+                onTriageResult={handleTriageResult}
+                activeResult={activeResult}
+                onCallLogged={refreshCalls}
+              />
+            )}
+            {activeModule === 'map' && (
+              <RiskMapReplay calls={calls} activeResult={activeResult} metrics={metrics} />
+            )}
+            {activeModule === 'shift' && (
+              <ShiftCapacity
+                calls={calls}
+                metrics={metrics}
+                fleet={fleet}
+                onRefresh={refreshCalls}
+              />
+            )}
+            {activeModule === 'audit' && (
+              <SystemAudit health={health} calls={calls} />
+            )}
+          </Suspense>
+        </ErrorBoundary>
       </div>
     </div>
   )

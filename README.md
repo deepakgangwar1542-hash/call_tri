@@ -1,6 +1,9 @@
-# 🚨 UK 999 Call Severity Triage — CAD Command Centre
+# TriageX — UK 999 Emergency Call Severity Triage & CAD Command
 
-> **100% open-source, zero paid APIs.** Self-trained LightGBM on UK DfT STATS19 data, React + Three.js + Leaflet UI, FastAPI backend.
+> **100% open-source, zero paid APIs.** Self-trained LightGBM + Isotonic Calibration on UK DfT STATS19 data, React + WebGL/Leaflet UI, FastAPI backend, and tamper-evident SHA-256 audit chain.
+
+> [!NOTE]
+> **Clinical Decision-Support Disclaimer:** TriageX is an academic/operational decision-support prototype trained on historical UK DfT STATS19 collision data. All dispatch recommendations are advisory and require human dispatcher confirmation.
 
 ---
 
@@ -34,7 +37,7 @@ python scripts/download_data.py --fast
 # Train LightGBM model (< 60 s)
 python scripts/train.py
 
-# Run all tests (8/8 pass)
+# Run all tests (10/10 pass)
 python -m pytest -q
 ```
 
@@ -62,7 +65,8 @@ Open **http://localhost:5173**
 
 | Feature | Detail |
 |---|---|
-| **60 FPS Three.js Background** | 280-node particle constellation + radar shockwave ring, lerps Cyan→Amber→Crimson with verdict |
+| **Interactive 3D Module Gallery** | CircularGallery with DepthText overlays, WebThreads/Topography/Prism/LaserFlow shaders, and keyboard navigation (`←`/`→`/`Enter`) |
+| **Suggested Dispatch Allocation** | Separates required agencies (Ambulance, HEMS, Fire & Rescue, Roads Policing) from non-required/standby units |
 | **Chip Selectors (zero dropdowns)** | Zero-flicker Road/Speed/Weather/Light/Junction chips, 4 hazard toggles |
 | **Live Postcode Auto-Fill** | Postcodes.io GPS + Open-Meteo live weather → auto-fills form (offline fallback included) |
 | **3-Tier ML Scoring** | T1 (80th), T2 (85th), T3 (95th) percentile thresholds — never "always low risk" |
@@ -91,22 +95,23 @@ Open **http://localhost:5173**
 | `POST` | `/api/calls/{id}/outcome` | Record actual outcome |
 | `POST` | `/api/calls/{id}/override` | Dispatcher agree/escalate/downgrade |
 | `GET` | `/api/calls/{id}/dossier.pdf` | Coroner PDF stream |
+| `GET` | `/api/audit/verify` | Recompute & verify SHA-256 audit chain integrity |
 | `GET` | `/api/shift/summary` | Shift handover brief |
 | `GET` | `/api/map/risk-grid` | STATS19 hex cells + 22 MTC coords |
 
 ---
 
-## Model Performance (2023 STATS19, 80/20 split)
+## Model Performance (2023 STATS19, 83,406 train / 20,852 val)
 
 | Metric | Value |
 |---|---|
-| ROC AUC | ~0.637 |
-| PR-AUC | ~0.351 |
-| Precision @ 2% | ~0.566 |
-| KSI Base Rate | ~23.9% |
-| T1 Threshold (80th pct) | ~0.169 |
-| T2 Threshold (85th pct) | ~0.285 |
-| T3 Threshold (95th pct) | ~0.411 |
+| ROC AUC (LightGBM + Isotonic) | `0.6368` (vs `0.5540` speed-limit baseline) |
+| PR-AUC | `0.3513` (vs `0.2394` KSI base rate) |
+| Precision @ 2% | `56.59%` |
+| Brier Score (raw → calibrated) | `0.1739` → `0.1733` |
+| T1 Threshold (80th pct) | `0.1685` |
+| T2 Threshold (85th pct) | `0.2849` |
+| T3 Threshold (95th pct) | `0.4108` |
 
 ---
 

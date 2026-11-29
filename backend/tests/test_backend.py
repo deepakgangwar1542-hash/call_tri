@@ -10,6 +10,7 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND_DIR))
 
 from common import find_nearest_mtc
+from db import get_conn, log_call, verify_chain
 from intake import redact_and_parse
 from main import app
 
@@ -175,3 +176,43 @@ def test_intake_pii_redaction() -> None:
     assert parsed["extracted"]["weather"] == "Fog or mist"
     assert parsed["extracted"]["ev_involved"] is True
     assert parsed["extracted"]["entrapment"] is True
+
+
+def test_audit_verify_endpoint_and_tamper_detection(tmp_path: Path) -> None:
+    resp = client.get("/api/audit/verify")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert "valid" in body
+    assert "total_records" in body
+    assert "verified_records" in body
+
+    # Isolated DB tamper check
+    test_db = tmp_path / "tamper.db"
+    log_call({"speed_limit": 30}, {"verdict": "Low risk", "ml_score": 0.1, "tier": "T1"}, db_path=test_db)
+    log_call({"speed_limit": 70}, {"verdict": "High risk", "ml_score": 0.8, "tier": "T1"}, db_path=test_db)
+    intact = verify_chain(db_path=test_db)
+    assert intact["valid"] is True
+    assert intact["total_records"] == 2
+    assert intact["verified_records"] == 2
+
+    with get_conn(test_db) as conn:
+        conn.execute("UPDATE calls SET verdict = 'Low risk', result_json = '{\"verdict\":\"Low risk\"}' WHERE id = 2")
+        conn.commit()
+
+    tampered = verify_chain(db_path=test_db)
+    assert tampered["valid"] is False
+    assert 2 in tampered["broken_ids"]
+
+
+def test_shift_summary_and_risk_grid_endpoints() -> None:
+    shift_resp = client.get("/api/shift/summary")
+    assert shift_resp.status_code == 200
+    shift_data = shift_resp.json()
+    assert "metrics" in shift_data
+    assert "handover_brief" in shift_data
+
+    grid_resp = client.get("/api/map/risk-grid")
+    assert grid_resp.status_code == 200
+    grid_data = grid_resp.json()
+    assert "cells" in grid_data
+    assert len(grid_data["mtcs"]) == 22

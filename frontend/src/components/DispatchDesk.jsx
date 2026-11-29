@@ -151,7 +151,7 @@ function CircularGauge({ pct = 0, verdict = 'Low risk' }) {
       ? '#ef4444'
       : verdict === 'Elevated'
         ? '#f59e0b'
-        : '#06b6d4'
+        : '#10b981'
 
   const textColor =
     verdict === 'High risk'
@@ -515,8 +515,8 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
           LEFT COLUMN — CALL INTAKE
       ══════════════════════════════════════════════════ */}
       <ElectricBorder
-        color="#06b6d4"
-        glowColor="#0ea5e9"
+        color="#10b981"
+        glowColor="#ef4444"
         speed={0.8}
         chaos={0.4}
         spread={0.5}
@@ -532,10 +532,10 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
       <div className="glass-panel min-w-0 rounded-2xl p-5 w-full">
         {/* Header + tab switcher */}
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-bold uppercase tracking-widest text-slate-100">
+          <h2 className="text-base font-bold uppercase tracking-widest text-zinc-100">
             999 Call Intake
           </h2>
-          <div className="flex rounded-xl bg-slate-900/80 p-1 text-xs gap-1">
+          <div className="flex rounded-xl bg-zinc-900/80 p-1 text-xs gap-1">
             {[
               ['notes', '999 Call Intake'],
               ['sim', '999 Call Simulator'],
@@ -546,8 +546,8 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                 onClick={() => setIntakeTab(id)}
                 className={`rounded-lg px-4 py-2 font-semibold transition cursor-pointer ${
                   intakeTab === id
-                    ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/40'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/40'
+                    : 'text-zinc-400 hover:text-zinc-200'
                 }`}
               >
                 {label}
@@ -568,26 +568,26 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                   setForm(next)
                   runPredict(next)
                 }}
-                className="flex flex-col justify-between rounded-xl border border-slate-700/70 bg-slate-900/70 p-4 text-left transition hover:border-cyan-400/60 hover:bg-slate-800/80 cursor-pointer"
+                className="flex flex-col justify-between rounded-xl border border-zinc-700/70 bg-zinc-900/70 p-4 text-left transition hover:border-emerald-400/60 hover:bg-zinc-800/80 cursor-pointer"
               >
                 <div>
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-slate-100">{preset.title}</span>
+                    <span className="text-sm font-bold text-zinc-100">{preset.title}</span>
                     <span
                       className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold ${
                         preset.badge === 'CRITICAL'
                           ? 'bg-red-500/25 text-red-200'
                           : preset.badge === 'HIGH'
                             ? 'bg-amber-500/25 text-amber-200'
-                            : 'bg-cyan-500/20 text-cyan-200'
+                            : 'bg-emerald-500/20 text-emerald-200'
                       }`}
                     >
                       {preset.badge}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-400">{preset.desc}</p>
+                  <p className="text-xs text-zinc-400">{preset.desc}</p>
                 </div>
-                <span className="mt-3 text-xs font-semibold text-cyan-300">
+                <span className="mt-3 text-xs font-semibold text-emerald-300">
                   Load & Assess →
                 </span>
               </button>
@@ -599,14 +599,14 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
         {intakeTab === 'notes' && (
           <div className="space-y-4">
             {/* Voice / Strands visualiser */}
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3 transition-all duration-300">
-              <div className="mb-2 flex items-center justify-between gap-3 text-xs text-slate-400">
+            <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3 transition-all duration-300">
+              <div className="mb-2 flex items-center justify-between gap-3 text-xs text-zinc-400">
                 <span className="font-semibold">
                   {listening ? '🔴 Recording Audio…' : transcribing ? '⏳ Transcribing Audio…' : 'Voice / Notes'}
                 </span>
                 <div className="flex items-center gap-2.5">
                   {(listening || transcribing) && (
-                    <span className="animate-pulse text-cyan-300 font-mono">
+                    <span className="animate-pulse text-emerald-300 font-mono">
                       {listening ? 'MIC LIVE' : 'WHISPER'}
                     </span>
                   )}
@@ -659,7 +659,7 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
               value={rawNotes}
               onChange={(e) => setRawNotes(e.target.value)}
               placeholder="Paste 999 caller transcript or voice notes…"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-sm leading-relaxed text-slate-100 focus:border-cyan-400 focus:outline-none resize-none"
+              className="w-full rounded-xl border border-zinc-700 bg-zinc-950/70 p-4 text-sm leading-relaxed text-zinc-100 focus:border-emerald-400 focus:outline-none resize-none"
             />
 
             {/* Action buttons */}
@@ -671,13 +671,13 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                 className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold cursor-pointer ${
                   listening
                     ? 'border-red-500/60 bg-red-500/20 text-red-200 animate-pulse'
-                    : 'border-slate-700 bg-slate-800/80 text-slate-200 hover:border-cyan-400'
+                    : 'border-zinc-700 bg-zinc-800/80 text-zinc-200 hover:border-emerald-400'
                 }`}
               >
                 {listening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
                 {transcribing ? 'Transcribing…' : listening ? 'Stop & Transcribe' : 'Record Voice Note'}
               </button>
-              <label className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:border-cyan-400 cursor-pointer">
+              <label className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-800/80 px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:border-emerald-400 cursor-pointer">
                 <Upload className="h-4 w-4" />
                 Upload Audio
                 <input type="file" accept="audio/*" onChange={handleAudioUpload} className="hidden" />
@@ -686,27 +686,27 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
 
             {/* PII Redacted Transcript */}
             {parsedIntake && (
-              <div className="rounded-xl border border-slate-700/80 bg-slate-900/70 p-4 space-y-3">
+              <div className="rounded-xl border border-zinc-700/80 bg-zinc-900/70 p-4 space-y-3">
                 <div className="flex items-center justify-between text-xs font-semibold text-amber-300">
                   <span>PII Redacted Transcript</span>
                   <span className="font-mono">
                     {parsedIntake.redaction_count} redactions · {parsedIntake.extractor || 'local'}
                   </span>
                 </div>
-                <p className="text-sm leading-relaxed text-slate-200">
+                <p className="text-sm leading-relaxed text-zinc-200">
                   {renderRedactedText(parsedIntake.redacted_text)}
                 </p>
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-800">
-                  <span className="rounded-lg bg-cyan-500/15 px-3 py-1 font-mono text-xs text-cyan-200">
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-zinc-800">
+                  <span className="rounded-lg bg-emerald-500/15 px-3 py-1 font-mono text-xs text-emerald-200">
                     {parsedIntake.extracted.road_type}
                   </span>
-                  <span className="rounded-lg bg-cyan-500/15 px-3 py-1 font-mono text-xs text-cyan-200">
+                  <span className="rounded-lg bg-emerald-500/15 px-3 py-1 font-mono text-xs text-emerald-200">
                     {parsedIntake.extracted.speed_limit} mph
                   </span>
-                  <span className="rounded-lg bg-cyan-500/15 px-3 py-1 font-mono text-xs text-cyan-200">
+                  <span className="rounded-lg bg-emerald-500/15 px-3 py-1 font-mono text-xs text-emerald-200">
                     {parsedIntake.extracted.weather}
                   </span>
-                  <span className="rounded-lg bg-cyan-500/15 px-3 py-1 font-mono text-xs text-cyan-200">
+                  <span className="rounded-lg bg-emerald-500/15 px-3 py-1 font-mono text-xs text-emerald-200">
                     {parsedIntake.extracted.light_condition}
                   </span>
                   {parsedIntake.extracted.postcode && (
@@ -745,7 +745,7 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
             type="button"
             onClick={() => runPredict()}
             disabled={loading}
-            className="flex flex-1 items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110 disabled:opacity-50 cursor-pointer"
+            className="flex flex-1 items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:brightness-110 disabled:opacity-50 cursor-pointer"
           >
             <Siren className="h-5 w-5" />
             {loading ? 'Scoring Call…' : '🚨 Assess & Log 999 Call'}
@@ -757,13 +757,13 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
               setParsedIntake(null)
               setError('')
             }}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3.5 text-xs font-semibold text-slate-300 hover:bg-slate-800 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900/70 px-4 py-3.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
             Reset
           </button>
         </div>
-        <div className="mt-2 text-right font-mono text-[10px] text-slate-500">
+        <div className="mt-2 text-right font-mono text-[10px] text-zinc-500">
           Shortcut: Ctrl + Enter to assess
         </div>
       </div>
@@ -775,7 +775,7 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
       <div className="min-w-0 space-y-4 xl:col-span-6">
         {!activeResult ? (
           <ElectricBorder
-            color="#06b6d4"
+            color="#10b981"
             speed={0.6}
             chaos={0.3}
             spread={0.45}
@@ -788,9 +788,9 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
             borderRadius={16}
           >
           <div className="glass-panel flex min-h-[480px] flex-col items-center justify-center rounded-2xl p-10 text-center w-full">
-            <Siren className="mb-4 h-12 w-12 text-cyan-400/60" />
-            <h3 className="text-lg font-semibold text-slate-200">Awaiting 999 Call Assessment</h3>
-            <p className="mt-2 max-w-xs text-sm text-slate-400">
+            <Siren className="mb-4 h-12 w-12 text-emerald-400/60" />
+            <h3 className="text-lg font-semibold text-zinc-200">Awaiting 999 Call Assessment</h3>
+            <p className="mt-2 max-w-xs text-sm text-zinc-400">
               Paste a 999 caller transcript and click Assess, or pick a simulator preset to generate
               calibrated KSI triage, MTC routing, and JESIP METHANE dispatch.
             </p>
@@ -810,11 +810,11 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
             <ElectricBorder
               color={
                 verdict === 'High risk' ? '#ef4444' :
-                verdict === 'Elevated'  ? '#f59e0b' : '#06b6d4'
+                verdict === 'Elevated'  ? '#f59e0b' : '#10b981'
               }
               glowColor={
                 verdict === 'High risk' ? '#dc2626' :
-                verdict === 'Elevated'  ? '#d97706' : '#0891b2'
+                verdict === 'Elevated'  ? '#d97706' : '#10b981'
               }
               speed={verdict === 'High risk' ? 1.6 : verdict === 'Elevated' ? 1.1 : 0.7}
               chaos={verdict === 'High risk' ? 0.8 : 0.45}
@@ -831,7 +831,7 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
               <div className="flex items-start justify-between gap-4">
                 {/* Left: label + badge */}
                 <div className="flex-1 min-w-0">
-                  <div className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">
+                  <div className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-2">
                     Call #{activeResult.audit?.call_id ?? '—'} · Tier {activeResult.tier} ({activeResult.provided_context_count} context fields)
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
@@ -841,7 +841,7 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                           ? 'text-red-400'
                           : verdict === 'Elevated'
                             ? 'text-amber-300'
-                            : 'text-cyan-300'
+                            : 'text-emerald-300'
                       }`}
                     >
                       {verdict?.toUpperCase()}
@@ -852,18 +852,18 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                       </span>
                     )}
                   </div>
-                  <div className="mt-3 text-xs text-slate-400">
-                    Threshold: <span className="font-mono text-slate-200">{(activeResult.effective_threshold * 100).toFixed(1)}%</span>
+                  <div className="mt-3 text-xs text-zinc-400">
+                    Threshold: <span className="font-mono text-zinc-200">{(activeResult.effective_threshold * 100).toFixed(1)}%</span>
                   </div>
                   {/* Linear bar */}
-                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-900/90">
+                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-zinc-900/90">
                     <div
                       className={`h-full rounded-full transition-all duration-700 ${
                         verdict === 'High risk'
                           ? 'bg-gradient-to-r from-amber-500 to-red-500'
                           : verdict === 'Elevated'
-                            ? 'bg-gradient-to-r from-cyan-400 to-amber-400'
-                            : 'bg-gradient-to-r from-emerald-400 to-cyan-400'
+                            ? 'bg-gradient-to-r from-emerald-400 to-amber-400'
+                            : 'bg-gradient-to-r from-emerald-400 to-emerald-400'
                       }`}
                       style={{ width: `${Math.min(100, Math.max(4, scorePct))}%` }}
                     />
@@ -879,7 +879,7 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
 
             {/* ── Result sub-tabs ── */}
             <div className="glass-panel rounded-2xl p-5">
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                 <div className="flex gap-1.5 text-xs flex-wrap">
                   {[
                     ['dispatch', 'Dispatch & Protocol'],
@@ -892,8 +892,8 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                       onClick={() => setResultTab(id)}
                       className={`rounded-xl px-4 py-2 font-semibold transition cursor-pointer ${
                         resultTab === id
-                          ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/40'
-                          : 'text-slate-400 hover:text-slate-200'
+                          ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/40'
+                          : 'text-zinc-400 hover:text-zinc-200'
                       }`}
                     >
                       {label}
@@ -905,9 +905,9 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                     href={api.dossierUrl(activeResult.audit.call_id)}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400/50"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-800/80 px-3 py-2 text-xs font-semibold text-zinc-200 hover:border-emerald-400/50"
                   >
-                    <FileDown className="h-3.5 w-3.5 text-cyan-300" />
+                    <FileDown className="h-3.5 w-3.5 text-emerald-300" />
                     Coroner PDF
                   </a>
                 )}
@@ -916,31 +916,119 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
               {/* ── DISPATCH tab ── */}
               {resultTab === 'dispatch' && (
                 <div className="space-y-4">
+                  {/* Required vs Not Required Dispatch Allocation */}
+                  {(() => {
+                    const d = activeResult.dispatch || {}
+                    const hemsRequired = d.hems && !/not indicated|not required|none|standby/i.test(d.hems)
+                    const fireRequired = d.fire_rescue && !/routine standby|not required|none/i.test(d.fire_rescue)
+                    const policeRequired = d.roads_policing && /rpu|priority|closure/i.test(d.roads_policing)
+
+                    const agencies = [
+                      {
+                        name: 'Ambulance',
+                        detail: d.ambulance,
+                        required: true,
+                      },
+                      {
+                        name: 'HEMS Air Ambulance',
+                        detail: d.hems,
+                        required: hemsRequired,
+                      },
+                      {
+                        name: 'Fire & Rescue',
+                        detail: d.fire_rescue,
+                        required: fireRequired,
+                      },
+                      {
+                        name: 'Roads Policing',
+                        detail: d.roads_policing,
+                        required: policeRequired,
+                      },
+                    ]
+
+                    const requiredList = agencies.filter((a) => a.required)
+                    const notRequiredList = agencies.filter((a) => !a.required)
+
+                    return (
+                      <div className="rounded-xl border border-zinc-800 bg-zinc-950/75 p-4 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-200">
+                            Suggested Dispatch Allocation
+                          </span>
+                          <span className="font-mono text-[11px] text-emerald-300">
+                            {requiredList.length} Required · {notRequiredList.length} Not Required
+                          </span>
+                        </div>
+
+                        <div>
+                          <div className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                            Dispatch Required
+                          </div>
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {requiredList.map((a) => (
+                              <div
+                                key={a.name}
+                                className="rounded-lg border border-emerald-500/35 bg-emerald-950/25 px-3 py-2"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-xs font-bold text-emerald-300">{a.name}</span>
+                                  <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-emerald-200">
+                                    Required
+                                  </span>
+                                </div>
+                                <div className="mt-0.5 text-xs text-zinc-100 leading-snug">{a.detail}</div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {notRequiredList.length > 0 && (
+                          <div>
+                            <div className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                              Not Required / Standby Only
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                              {notRequiredList.map((a) => (
+                                <div
+                                  key={a.name}
+                                  className="rounded-lg border border-zinc-800 bg-zinc-900/50 px-3 py-1.5 text-xs text-zinc-400"
+                                >
+                                  <span className="font-semibold text-zinc-300">{a.name}:</span>{' '}
+                                  <span>{a.detail || 'Not required'}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )
+                  })()}
+
                   {/* 2×2 Agency cards */}
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div className="agency-card">
-                      <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase text-cyan-300">
+                      <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase text-emerald-300">
                         <Ambulance className="h-4 w-4" /> Ambulance
                       </div>
-                      <p className="text-sm leading-snug text-slate-100">{activeResult.dispatch.ambulance}</p>
+                      <p className="text-sm leading-snug text-zinc-100">{activeResult.dispatch.ambulance}</p>
                     </div>
                     <div className="agency-card">
                       <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase text-amber-300">
                         <Plane className="h-4 w-4" /> HEMS Air Ambulance
                       </div>
-                      <p className="text-sm leading-snug text-slate-100">{activeResult.dispatch.hems}</p>
+                      <p className="text-sm leading-snug text-zinc-100">{activeResult.dispatch.hems}</p>
                     </div>
                     <div className="agency-card">
                       <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase text-red-300">
                         <Flame className="h-4 w-4" /> Fire & Rescue
                       </div>
-                      <p className="text-sm leading-snug text-slate-100">{activeResult.dispatch.fire_rescue}</p>
+                      <p className="text-sm leading-snug text-zinc-100">{activeResult.dispatch.fire_rescue}</p>
                     </div>
                     <div className="agency-card">
                       <div className="mb-2 flex items-center gap-2 text-xs font-bold uppercase text-blue-300">
                         <ShieldAlert className="h-4 w-4" /> Roads Policing
                       </div>
-                      <p className="text-sm leading-snug text-slate-100">{activeResult.dispatch.roads_policing}</p>
+                      <p className="text-sm leading-snug text-zinc-100">{activeResult.dispatch.roads_policing}</p>
                     </div>
                   </div>
 
@@ -952,20 +1040,20 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
 
                   {/* MTC ETA card */}
                   {activeResult.mtc && (
-                    <div className="rounded-xl border border-cyan-500/35 bg-cyan-950/20 px-4 py-3">
+                    <div className="rounded-xl border border-emerald-500/35 bg-emerald-950/20 px-4 py-3">
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <div className="flex items-center gap-2 text-sm font-bold text-cyan-200">
+                        <div className="flex items-center gap-2 text-sm font-bold text-emerald-200">
                           <Hospital className="h-4 w-4" />
                           Nearest MTC: {activeResult.mtc.name} ({activeResult.mtc.city})
                         </div>
-                        <span className="font-mono text-sm font-bold text-cyan-300">
+                        <span className="font-mono text-sm font-bold text-emerald-300">
                           {activeResult.mtc.distance_km} km
                         </span>
                       </div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-300">
                         <span>
-                          Road ETA: <b className="text-slate-100">{activeResult.mtc.road_eta_min} min</b>
-                          {' '}· HEMS ETA: <b className="text-slate-100">{activeResult.mtc.hems_eta_min} min</b>
+                          Road ETA: <b className="text-zinc-100">{activeResult.mtc.road_eta_min} min</b>
+                          {' '}· HEMS ETA: <b className="text-zinc-100">{activeResult.mtc.hems_eta_min} min</b>
                         </span>
                         <span
                           className={`rounded-lg px-2.5 py-1 font-mono text-[11px] font-bold ${
@@ -981,12 +1069,12 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                   )}
 
                   {/* JESIP METHANE */}
-                  <div className="rounded-xl border border-slate-800 bg-slate-900/50">
+                  <div className="rounded-xl border border-zinc-800 bg-zinc-900/50">
                     <div className="flex items-center justify-between px-4 py-3">
                       <button
                         type="button"
                         onClick={() => setShowMethane((s) => !s)}
-                        className="flex items-center gap-2 text-sm font-bold text-slate-200 cursor-pointer"
+                        className="flex items-center gap-2 text-sm font-bold text-zinc-200 cursor-pointer"
                       >
                         JESIP METHANE CAD Brief
                         {showMethane ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -994,7 +1082,7 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                       <button
                         type="button"
                         onClick={copyMethane}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-white cursor-pointer"
                       >
                         {copiedMethane ? (
                           <><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Copied</>
@@ -1004,11 +1092,11 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                       </button>
                     </div>
                     {showMethane && (
-                      <div className="space-y-2 border-t border-slate-800 p-4 font-mono text-xs">
+                      <div className="space-y-2 border-t border-zinc-800 p-4 font-mono text-xs">
                         {Object.entries(activeResult.methane).map(([k, v]) => (
                           <div key={k} className="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
-                            <span className="shrink-0 text-cyan-300 sm:w-44">{k}:</span>
-                            <span className="break-words text-slate-200">{v}</span>
+                            <span className="shrink-0 text-emerald-300 sm:w-44">{k}:</span>
+                            <span className="break-words text-zinc-200">{v}</span>
                           </div>
                         ))}
                       </div>
@@ -1021,7 +1109,7 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
               {resultTab === 'explain' && (
                 <div className="space-y-5">
                   <div>
-                    <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-400">
                       Top LightGBM Feature Contributions (SHAP)
                     </h4>
                     <div className="space-y-2.5">
@@ -1031,16 +1119,16 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                         return (
                           <div key={f.feature} className="space-y-1">
                             <div className="flex justify-between text-xs">
-                              <span className="font-mono text-slate-300">
-                                {f.feature} = <span className="text-slate-100">{f.value}</span>
+                              <span className="font-mono text-zinc-300">
+                                {f.feature} = <span className="text-zinc-100">{f.value}</span>
                               </span>
-                              <span className={`font-mono ${pos ? 'text-red-300' : 'text-cyan-300'}`}>
+                              <span className={`font-mono ${pos ? 'text-red-300' : 'text-emerald-300'}`}>
                                 {pos ? '+' : ''}{f.contribution.toFixed(3)}
                               </span>
                             </div>
-                            <div className="h-1.5 w-full rounded-full bg-slate-900">
+                            <div className="h-1.5 w-full rounded-full bg-zinc-900">
                               <div
-                                className={`h-full rounded-full ${pos ? 'bg-red-500' : 'bg-cyan-400'}`}
+                                className={`h-full rounded-full ${pos ? 'bg-red-500' : 'bg-emerald-400'}`}
                                 style={{ width: `${widthPct}%` }}
                               />
                             </div>
@@ -1051,17 +1139,17 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                   </div>
 
                   <div>
-                    <h4 className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <h4 className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
                       <Zap className="h-3.5 w-3.5 text-amber-300" />
                       Interactive "Ask Next" Questions (Click to Re-Score)
                     </h4>
                     {activeResult.ask_next.length === 0 ? (
-                      <p className="text-sm text-slate-400">All optional context fields already supplied.</p>
+                      <p className="text-sm text-zinc-400">All optional context fields already supplied.</p>
                     ) : (
                       <div className="space-y-3">
                         {activeResult.ask_next.map((q) => (
-                          <div key={q.field} className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5">
-                            <div className="mb-2.5 flex items-center justify-between text-xs font-semibold text-slate-200">
+                          <div key={q.field} className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-3.5">
+                            <div className="mb-2.5 flex items-center justify-between text-xs font-semibold text-zinc-200">
                               <span>{q.question}</span>
                               <span className="font-mono text-[10px] text-amber-300">
                                 max Δ {(q.max_abs_delta * 100).toFixed(1)}%
@@ -1073,7 +1161,7 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                                   key={opt.value}
                                   type="button"
                                   onClick={() => handleAskNextClick(q.field, opt.value)}
-                                  className="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-cyan-400 hover:text-cyan-200 cursor-pointer"
+                                  className="rounded-lg border border-zinc-700 bg-zinc-800/80 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-emerald-400 hover:text-emerald-200 cursor-pointer"
                                 >
                                   {opt.label}
                                 </button>
@@ -1091,11 +1179,11 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
               {resultTab === 'audit' && (
                 <div className="space-y-4">
                   <div>
-                    <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-400">
                       Deterministic Safety Invariants
                     </h4>
                     {activeResult.invariants.length === 0 ? (
-                      <p className="text-sm text-slate-400">No deterministic safety overrides triggered.</p>
+                      <p className="text-sm text-zinc-400">No deterministic safety overrides triggered.</p>
                     ) : (
                       <div className="space-y-2">
                         {activeResult.invariants.map((inv, idx) => (
@@ -1104,7 +1192,7 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                             className="rounded-xl border border-red-500/30 bg-red-950/20 px-4 py-2.5 text-sm"
                           >
                             <span className="font-bold text-red-300">[{inv.severity}] {inv.rule}: </span>
-                            <span className="text-slate-200">{inv.reason}</span>
+                            <span className="text-zinc-200">{inv.reason}</span>
                           </div>
                         ))}
                       </div>
@@ -1112,20 +1200,20 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                   </div>
 
                   {activeResult.audit && (
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4 font-mono text-[10px] text-slate-400 space-y-1.5 break-all">
-                      <div className="text-sm font-sans font-semibold text-slate-300 mb-2">
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-4 font-mono text-[10px] text-zinc-400 space-y-1.5 break-all">
+                      <div className="text-sm font-sans font-semibold text-zinc-300 mb-2">
                         SHA-256 Tamper-Evident Audit Chain
                       </div>
                       <div>Input Hash : {activeResult.audit.input_hash}</div>
                       <div>Output Hash: {activeResult.audit.output_hash}</div>
                       <div>Prev Hash  : {activeResult.audit.prev_hash}</div>
-                      <div className="text-cyan-300">Chain Hash : {activeResult.audit.chain_hash}</div>
+                      <div className="text-emerald-300">Chain Hash : {activeResult.audit.chain_hash}</div>
                     </div>
                   )}
 
                   {activeResult.audit?.call_id && (
-                    <form onSubmit={handleOverrideSubmit} className="space-y-3 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
-                      <div className="text-sm font-semibold text-slate-200">Dispatcher Decision / Override</div>
+                    <form onSubmit={handleOverrideSubmit} className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
+                      <div className="text-sm font-semibold text-zinc-200">Dispatcher Decision / Override</div>
                       <div className="flex gap-2 flex-wrap">
                         {['Agree', 'Escalate', 'Downgrade'].map((dec) => (
                           <button
@@ -1134,8 +1222,8 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                             onClick={() => setOverrideDecision(dec)}
                             className={`rounded-xl border px-4 py-2 text-xs font-semibold cursor-pointer ${
                               overrideDecision === dec
-                                ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
-                                : 'border-slate-700 bg-slate-800 text-slate-300'
+                                ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
+                                : 'border-zinc-700 bg-zinc-800 text-zinc-300'
                             }`}
                           >
                             {dec}
@@ -1147,12 +1235,12 @@ export default function DispatchDesk({ fleet, onTriageResult, activeResult, onCa
                         value={overrideReason}
                         onChange={(e) => setOverrideReason(e.target.value)}
                         placeholder="Optional clinical/operational justification…"
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-2.5 text-sm text-slate-100"
+                        className="w-full rounded-xl border border-zinc-700 bg-zinc-950/70 px-4 py-2.5 text-sm text-zinc-100"
                       />
                       <div className="flex items-center justify-between">
                         <button
                           type="submit"
-                          className="rounded-xl bg-cyan-500/20 border border-cyan-500/40 px-4 py-2 text-sm font-semibold text-cyan-200 hover:bg-cyan-500/30 cursor-pointer"
+                          className="rounded-xl bg-emerald-500/20 border border-emerald-500/40 px-4 py-2 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/30 cursor-pointer"
                         >
                           Save Decision
                         </button>

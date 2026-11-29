@@ -51,5 +51,6 @@ export const api = {
     }),
   getShiftSummary: () => apiFetch('/api/shift/summary'),
   getRiskGrid: () => apiFetch('/api/map/risk-grid'),
+  verifyAudit: () => apiFetch('/api/audit/verify'),
   dossierUrl: (callId) => `/api/calls/${callId}/dossier.pdf`,
 }

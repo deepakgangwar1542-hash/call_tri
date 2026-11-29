@@ -25,8 +25,8 @@ export default function ChipSelector({ label, options, value, onChange, columns 
               onClick={() => onChange(optVal)}
               className={`rounded-lg border px-2.5 py-1.5 text-left text-xs font-medium transition-all duration-100 cursor-pointer ${
                 active
-                  ? 'border-cyan-400/70 bg-cyan-500/20 text-cyan-100 shadow-[0_0_12px_rgba(6,182,212,0.22)]'
-                  : 'border-slate-700/70 bg-slate-900/60 text-slate-300 hover:border-slate-500 hover:bg-slate-800/70'
+                  ? 'border-emerald-400/70 bg-gradient-to-r from-red-500/20 via-zinc-700/30 to-emerald-500/25 text-emerald-100 shadow-[0_0_12px_rgba(16,185,129,0.22)]'
+                  : 'border-zinc-700/70 bg-zinc-900/60 text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800/70'
               }`}
             >
               {optLabel}

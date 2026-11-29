@@ -140,8 +140,9 @@ export default function CircularGallery({
         } else {
           // Placeholder gradient
           const grd = ctx.createLinearGradient(ix, iy, ix + iW, iy + iH)
-          grd.addColorStop(0, '#0d1b2a')
-          grd.addColorStop(1, '#1a2f4a')
+          grd.addColorStop(0, '#140b0d')
+          grd.addColorStop(0.5, '#141519')
+          grd.addColorStop(1, '#0a1610')
           ctx.fillStyle = grd
           ctx.fillRect(ix, iy, iW, iH)
         }
@@ -160,7 +161,7 @@ export default function CircularGallery({
         if (i === hoveredIndex) {
           ctx.save()
           roundRect(ctx, ix, iy, iW, iH, rr)
-          ctx.strokeStyle = 'rgba(99,210,255,0.85)'
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)'
           ctx.lineWidth = 2.5
           ctx.stroke()
           ctx.restore()
@@ -317,11 +318,31 @@ export default function CircularGallery({
       wake()
     }
 
+    function onKeyDown(e) {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        targetScroll = clamp(targetScroll + STRIDE, 0, maxScroll())
+        velocity = 0
+        wheelHoldUntil = performance.now() + 140
+        wake()
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        targetScroll = clamp(targetScroll - STRIDE, 0, maxScroll())
+        velocity = 0
+        wheelHoldUntil = performance.now() + 140
+        wake()
+      } else if (e.key === 'Enter' && onItemClick) {
+        const idx = clamp(Math.round(targetScroll / STRIDE), 0, items.length - 1)
+        if (items[idx]) onItemClick(items[idx], idx)
+      }
+    }
+
     canvas.addEventListener('pointerdown', onPointerDown)
     canvas.addEventListener('pointermove', onPointerMove)
     canvas.addEventListener('pointerup', onPointerUp)
     canvas.addEventListener('pointercancel', onPointerUp)
     canvas.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('keydown', onKeyDown)
 
     // ── Cleanup ───────────────────────────────────────────────────────────
     return () => {
@@ -332,6 +353,7 @@ export default function CircularGallery({
       canvas.removeEventListener('pointerup', onPointerUp)
       canvas.removeEventListener('pointercancel', onPointerUp)
       canvas.removeEventListener('wheel', onWheel)
+      window.removeEventListener('keydown', onKeyDown)
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas)
     }
   }, [items, bend, itemSize, itemAspect, gap, scrollEase, textColor, borderRadius, showTitles, snap, autoScroll, onItemClick])
@@ -372,7 +394,7 @@ export default function CircularGallery({
                   layers={20}
                   depth={2.2}
                   faceColor={textColor}
-                  depthColor="#8f10df"
+                  depthColor="#ef4444"
                   gradientDepth
                   tilt={8}
                   pointerTracking

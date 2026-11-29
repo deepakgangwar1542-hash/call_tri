@@ -170,3 +170,41 @@ def compute_shift_metrics(db_path: Path | None = None) -> dict[str, Any]:
         "outcomes_pending": pending_outcomes,
         "precision_at_k": precision_at_k,
     }
+
+
+def verify_chain(db_path: Path | None = None) -> dict[str, Any]:
+    """Recompute SHA-256 hashes across all audit rows to detect tampering."""
+    init_db(db_path)
+    with get_conn(db_path) as conn:
+        rows = conn.execute(
+            "SELECT id, created_at, input_json, result_json, input_hash, output_hash, prev_hash, chain_hash "
+            "FROM calls ORDER BY id ASC"
+        ).fetchall()
+
+    expected_prev = "0" * 64
+    broken_ids: list[int] = []
+    verified = 0
+
+    for row in rows:
+        calc_in = _sha256(row["input_json"])
+        calc_out = _sha256(row["result_json"])
+        calc_chain = _sha256(f"{row['prev_hash']}|{calc_in}|{calc_out}|{row['created_at']}")
+
+        intact = (
+            row["prev_hash"] == expected_prev
+            and row["input_hash"] == calc_in
+            and row["output_hash"] == calc_out
+            and row["chain_hash"] == calc_chain
+        )
+        if intact:
+            verified += 1
+        else:
+            broken_ids.append(row["id"])
+        expected_prev = row["chain_hash"]
+
+    return {
+        "valid": len(broken_ids) == 0,
+        "total_records": len(rows),
+        "verified_records": verified,
+        "broken_ids": broken_ids,
+    }

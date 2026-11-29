@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from lightgbm import LGBMClassifier
 from sklearn.isotonic import IsotonicRegression
-from sklearn.metrics import average_precision_score, roc_auc_score
+from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 from sklearn.model_selection import train_test_split
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -222,6 +222,10 @@ def main() -> int:
     auc = float(roc_auc_score(y_val, cal_val))
     pr_auc = float(average_precision_score(y_val, cal_val))
     p_at_2 = precision_at_k(y_val, cal_val, 0.02)
+    brier_raw = float(brier_score_loss(y_val, raw_val))
+    brier_cal = float(brier_score_loss(y_val, cal_val))
+    speed_vals = pd.to_numeric(X_val["speed_limit"], errors="coerce").fillna(30).to_numpy()
+    baseline_auc = float(roc_auc_score(y_val, speed_vals))
 
     # 3-Tier Thresholds
     X_val_t1 = mask_context(X_val, keep_count=0)
@@ -234,7 +238,10 @@ def main() -> int:
 
     threshold_t3 = float(np.percentile(cal_val, 95))
 
-    print(f"[metrics] AUC={auc:.4f} | PR-AUC={pr_auc:.4f} | P@2%={p_at_2:.4f}")
+    print(
+        f"[metrics] AUC={auc:.4f} (speed baseline={baseline_auc:.4f}) | "
+        f"PR-AUC={pr_auc:.4f} | P@2%={p_at_2:.4f} | Brier raw={brier_raw:.4f} -> cal={brier_cal:.4f}"
+    )
     print(f"[thresholds] T1(80th)={threshold_t1:.4f} | T2(85th)={threshold_t2:.4f} | T3(95th)={threshold_t3:.4f}")
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
@@ -255,8 +262,11 @@ def main() -> int:
         "train_rows": int(len(X_train)),
         "val_rows": int(len(X_val)),
         "auc": round(auc, 4),
+        "baseline_auc": round(baseline_auc, 4),
         "pr_auc": round(pr_auc, 4),
         "p_at_2pct": round(p_at_2, 4),
+        "brier_raw": round(brier_raw, 4),
+        "brier_calibrated": round(brier_cal, 4),
         "base_rate": round(float(y_val.mean()), 4),
         "threshold_t1": round(threshold_t1, 4),
         "threshold_t2": round(threshold_t2, 4),

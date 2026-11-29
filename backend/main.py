@@ -25,6 +25,7 @@ from db import (
     log_call,
     update_outcome,
     update_override,
+    verify_chain,
 )
 from geo_weather import lookup_postcode
 from handover import build_handover_brief
@@ -261,6 +262,11 @@ def dossier_pdf_endpoint(call_id: int) -> Response:
         media_type="application/pdf",
         headers={"Content-Disposition": f'attachment; filename="call_{call_id}_dossier.pdf"'},
     )
+
+
+@app.get("/api/audit/verify")
+def audit_verify_endpoint() -> dict:
+    return verify_chain()
 
 
 @app.get("/api/shift/summary")
